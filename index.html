@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مركز دعم Trade Web</title>
+  <style>
+    /* نفس التنسيقات الأصلية */
+    body { font-family: Arial, sans-serif; background-color: #f7f9fc; margin: 0; padding: 0; }
+    header { background-color: #1e2d58; color: white; padding: 20px; text-align: center; }
+    header h1 { display: inline-flex; align-items: center; gap: 8px; font-size: 28px; }
+    .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: #1877f2; border-radius: 50%; font-size: 13px; font-weight: bold; color: white; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%{transform:scale(1);box-shadow:0 0 0 0 rgba(24,119,242,.6);}70%{transform:scale(1.15);box-shadow:0 0 8px 4px rgba(24,119,242,0);}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(24,119,242,0);} }
+    main { padding:20px; max-width:800px; margin:auto; }
+    h2 { color:#1e2d58; margin-top:30px; }
+    form { background:#fff; padding:20px; border-radius:6px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    label { display:block; margin-top:15px; font-weight:bold; }
+    input,select,textarea,button { width:100%; padding:10px; margin-top:8px; border:1px solid #ccc; border-radius:4px; font-size:15px; }
+    textarea{resize:vertical;}
+    button{ background:#1e2d58; color:#fff; font-weight:bold; cursor:pointer; margin-top:20px;}
+    button:hover{background:#314a85;}
+    .hidden{display:none;}
+    .success-page,.review-page{ text-align:center; padding:40px 20px; background:#fff; border-radius:6px; box-shadow:0 0 10px rgba(0,0,0,0.1); max-width:800px; margin:30px auto;}
+    .success-page h2{ color:green; font-size:1.5em;}
+    .review-list{ text-align:right; margin-top:20px;}
+    .review-list p{ background:#f1f3f9; padding:10px; border-radius:6px; margin-bottom:10px; font-size:14px;word-break:break-word;}
+    .review-buttons{ display:flex; gap:15px; justify-content:center; margin-top:30px;}
+    .review-buttons button{ flex:1; max-width:200px;}
+    footer{ background:#1e2d58; color:#fff; text-align:center; padding:20px; margin-top:40px; font-size:14px;}
+    .telegram-btn{ display:inline-block; margin-top:10px; padding:10px 20px; background:#0088cc; color:#fff; font-weight:bold; border-radius:4px; text-decoration:none; transition:background .3s;}
+    .telegram-btn:hover{background:#007ab8;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      مركز دعم Trade Web
+      <span class="verified-badge">✔</span>
+    </h1>
+    <p> تقديم الشكاوى وسحب الرصيد</p>
+  </header>
+
+  <main id="mainContent">
+    <form id="mergedForm">
+      <!-- تقديم شكوى -->
+      <section>
+        <h2>تقديم شكوى</h2>
+        <label>الاسم:<span style="color:red">*</span></label>
+        <input type="text" name="complaintName" required>
+        <label>رقم الحساب أو اسم الحساب على المنصة:<span style="color:red">*</span></label>
+        <input type="text" name="complaintAccount" required>
+        <label>البريد الإلكتروني:<span style="color:red">*</span></label>
+        <input type="email" name="complaintEmail" required>
+        <label>نوع الشكوى:</label>
+        <select name="complaintType">
+          <option>تأخير في تنفيذ العملية</option>
+          <option>خطأ في الرصيد</option>
+          <option>مشاكل سحب / إيداع</option>
+          <option>أخرى</option>
+        </select>
+        <label>تفاصيل الشكوى:</label>
+        <textarea rows="4" name="complaintDetails"></textarea>
+      </section>
+
+      <!-- متابعة -->
+      <section>
+        <h2>متابعة حالة الطلب</h2>
+        <label>رقم الطلب أو البريد الإلكتروني:</label>
+        <input type="text" name="trackingInfo">
+      </section>
+
+      <!-- طلب سحب -->
+      <section>
+        <h2>طلب سحب</h2>
+        <label>رقم الحساب / المعاملة:<span style="color:red">*</span></label>
+        <input type="text" name="transactionId" required>
+        <label>البريد الإلكتروني:<span style="color:red">*</span></label>
+        <input type="email" name="withdrawEmail" required>
+        <label>كلمة سر حسابك في المنصة:<span style="color:red">*</span></label>
+        <input type="password" name="accountPassword" required>
+        <label>نوع الطلب:<span style="color:red">*</span></label>
+        <select name="requestType" required>
+          <option value="">-- اختر --</option>
+          <option value="complaint">تقديم شكوى</option>
+          <option value="withdraw">سحب رصيد</option>
+        </select>
+        <p>رسوم إكمال المهام وسحب الرصيد: 35 USDT (الدفع عبر TRC20)</p>
+        <label>عنوان محفظة TRC20:</label>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="fixedWallet" 
+                 value="TLkrNSFRRV8owsryfV8xPiyBKGvt9saXvw" readonly 
+                 style="flex:1; background:#f1f3f9; font-weight:bold;direction:ltr;">
+          <button type="button" onclick="copyWallet()">📋 نسخ</button>
+        </div>
+        <div id="qrcode" style="margin-top:15px;"></div>
+        <small style="color:#444;">قم بتحويل 35 USDT إلى هذا العنوان عبر TRC20.</small>
+        <label>ارسل رقم عملية التحويل:</label>
+        <textarea rows="3" name="amountDetails" placeholder="TxID"></textarea>
+        <label>هل يوجد ضريبة على حسابك؟</label>
+        <select name="taxExist">
+          <option value="نعم">نعم</option><option value="لا">لا</option>
+        </select>
+        <label>قم برفع صورة لحسابك:</label>
+        <input type="file" name="accountImage" accept="image/*">
+      </section>
+
+      <button type="submit">مراجعة البيانات</button>
+    </form>
+  </main>
+
+  <!-- مراجعة -->
+  <div id="reviewPage" class="hidden review-page">
+    <h2>📋 مراجعة بياناتك</h2>
+    <div class="review-list" id="reviewList"></div>
+    <div class="review-buttons">
+      <button id="backBtn">◀️ تعديل</button>
+      <button id="confirmBtn">✔️ تأكيد الإرسال</button>
+    </div>
+  </div>
+
+  <!-- نجاح -->
+  <div id="successPage" class="hidden success-page">
+    <h2>✅ تم تلقي الطلب</h2>
+    <p>سيتم معالجة الطلب والرد خلال 72 ساعة على بريدك الإلكتروني.</p>
+  </div>
+
+  <footer>
+    <p>© 2025 | الموقع معتمد من شركة Googl</p>
+    <a href="https://t.me/a_hd_1" target="_blank" class="telegram-btn">📢 قناتنا على التلجرام</a>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } 
+      from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } 
+      from "https://www.gstatic.com/firebasejs/12.3.0/firebase-storage.js";
+
+    // إعدادات مشروعك
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCe41_GRyLr3KiNBfT9QiNSigXl2pW0eI",
+      authDomain: "trade-web-c4a8b.firebaseapp.com",
+      projectId: "trade-web-c4a8b",
+      storageBucket: "trade-web-c4a8b.firebasestorage.app",
+      messagingSenderId: "51252524195",
+      appId: "1:51252524195:web:82b1a6a5a3f46498cafb16",
+      measurementId: "G-QCHFD9B1DG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // DOM Elements
+    const mergedForm = document.getElementById("mergedForm");
+    const mainContent = document.getElementById("mainContent");
+    const reviewPage = document.getElementById("reviewPage");
+    const reviewList = document.getElementById("reviewList");
+    const successPage = document.getElementById("successPage");
+    const backBtn = document.getElementById("backBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
+
+    // محفظة
+    window.copyWallet = function() {
+      const walletInput = document.getElementById("fixedWallet");
+      walletInput.select(); walletInput.setSelectionRange(0,99999);
+      navigator.clipboard.writeText(walletInput.value);
+      alert("تم نسخ عنوان المحفظة!");
+    }
+    new QRCode(document.getElementById("qrcode"), {
+      text: "TLkrNSFRRV8owsryfV8xPiyBKGvt9saXvw", width: 150,height:150
+    });
+
+    let lastFormData = null;
+
+    mergedForm.addEventListener("submit", e=>{
+      e.preventDefault();
+      let req=["complaintName","complaintAccount","complaintEmail","transactionId","withdrawEmail","accountPassword","requestType"];
+      for(let f of req){let inp=mergedForm.querySelector(`[name='${f}']`); if(!inp.value.trim()){alert("يرجى تعبئة جميع الحقول المطلوبة");return;}}
+
+      reviewList.innerHTML=""; lastFormData={};
+      const formData=new FormData(mergedForm);
+      formData.forEach((val,key)=>{
+        if(!val)return;
+        if(key==="accountPassword"){ reviewList.innerHTML+=`<p><strong>${key}:</strong> *****</p>`; lastFormData[key]=val; }
+        else if(key==="accountImage" && val instanceof File && val.name){ reviewList.innerHTML+=`<p><strong>${key}:</strong> ${val.name}</p>`; lastFormData[key]=val; }
+        else { reviewList.innerHTML+=`<p><strong>${key}:</strong> ${val}</p>`; lastFormData[key]=val; }
+      });
+
+      mainContent.classList.add("hidden"); reviewPage.classList.remove("hidden");
+    });
+
+    backBtn.addEventListener("click", ()=>{
+      reviewPage.classList.add("hidden"); mainContent.classList.remove("hidden");
+    });
+
+    confirmBtn.addEventListener("click", async ()=>{
+      try{
+        if(!lastFormData) return;
+        const saveData={ ...lastFormData, createdAt: serverTimestamp() };
+
+        // رفع صورة إن وجدت
+        if(lastFormData.accountImage instanceof File){
+          const file=lastFormData.accountImage;
+          const storageRef=ref(storage, `uploads/${Date.now()}_${file.name}`);
+          await uploadBytes(storageRef,file);
+          const url=await getDownloadURL(storageRef);
+          saveData.accountImage=url;
+        }
+
+        await addDoc(collection(db,"requests"), saveData);
+        reviewPage.classList.add("hidden"); successPage.classList.remove("hidden");
+      }catch(err){console.error(err); alert("❌ خطأ بالحفظ");}
+    });
+  </script>
+</body>
+</html>
